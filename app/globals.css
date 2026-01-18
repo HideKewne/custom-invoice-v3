@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --invoice-bg: #132342;
+  --invoice-card: #24315a;
+  --invoice-accent: #14dcfb;
+  --invoice-text: #e9fcff;
+}
+
+body {
+  background: var(--invoice-bg);
+  color: var(--invoice-text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--invoice-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--invoice-accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0ad8fe;
+}
+
+/* Invoice preview iframe */
+.invoice-preview {
+  background: var(--invoice-bg);
+  border: 2px solid #24417970;
+  border-radius: 8px;
+}
+
+/* Loading animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(20, 220, 251, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(20, 220, 251, 0.6);
+  }
+}
+
+.loading-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-invoice-accent text-invoice-bg font-bold py-3 px-6 rounded-lg;
+  @apply hover:bg-invoice-highlight transition-all duration-200;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-invoice-ribbon text-invoice-text font-semibold py-2 px-4 rounded-lg;
+  @apply hover:bg-invoice-bank transition-all duration-200;
+  @apply border border-invoice-accent/30;
+}
+
+/* Card styles */
+.card {
+  @apply bg-invoice-card rounded-xl p-6;
+  @apply border border-invoice-accent/20;
+  @apply shadow-lg shadow-black/20;
+}
+
+/* Input styles */
+.input-field {
+  @apply w-full bg-invoice-table-row border border-invoice-accent/30 rounded-lg;
+  @apply px-4 py-3 text-invoice-text placeholder-invoice-muted;
+  @apply focus:outline-none focus:border-invoice-accent focus:ring-1 focus:ring-invoice-accent;
+  @apply transition-all duration-200;
+}
+
+textarea.input-field {
+  @apply min-h-[120px] resize-y;
+}
